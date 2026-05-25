@@ -1,49 +1,258 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+}
+
+html {
+  line-height: 1.5;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 a {
-  color: inherit;
   text-decoration: none;
+  color: inherit;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+
+.Home {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.Home h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+
+.FilterComponent {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.FilterComponent input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #6b7280;
+  border-radius: 0.35rem;
+  background-color: #fff;
+  font-size: 1rem;
+}
+
+.FilterComponent button {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #6b7280;
+  border-radius: 0.35rem;
+  background-color: #fff;
+  transition: background-color 150ms ease;
+}
+
+.FilterComponent button:hover {
+  background-color: #e5e7eb;
+}
+
+
+.CharacterList {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.CharacterCard {
+  width: 170px;
+  min-height: 260px;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+
+
+.CharacterCard img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.CharacterCard h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.CharacterCard p {
+  font-size: 0.9rem;
+}
+
+
+.Pagination {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.Pagination button {
+  padding: 0.4rem 0.65rem;
+  border: 2px solid #6b7280;
+  border-radius: 0.35rem;
+  background-color: #fff;
+  transition: background-color 150ms ease;
+}
+
+.Pagination button:hover:not(:disabled) {
+  background-color: #e5e7eb;
+}
+
+.activePage {
+  background-color: #111827 !important;
+  color: #fff;
+  border-color: #111827 !important;
+}
+
+
+.CharacterDetail {
+  width: 100%;
+  max-width: 650px;
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  flex-direction: column;
+}
+
+.CharacterDetail img {
+  width: 220px;
+  border-radius: 0.5rem;
+}
+
+.CharacterDetail h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.CharacterDetail p {
+  font-size: 1rem;
+}
+
+
+.Home > button {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #6b7280;
+  border-radius: 0.35rem;
+  background-color: #fff;
+}
+
+.Home > button:hover {
+  background-color: #e5e7eb;
+}
+
+
+.Home > p {
+  margin-top: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+
+@media (max-width: 700px) {
+  .Home {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .FilterComponent {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .FilterComponent input,
+  .FilterComponent button {
+    width: 100%;
+  }
+
+  .CharacterList {
+    gap: 0.75rem;
+  }
+
+  .CharacterCard {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .CharacterDetail {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .CharacterDetail img {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .Home > button {
+    align-self: center;
   }
 }

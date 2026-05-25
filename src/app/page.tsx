@@ -1,66 +1,93 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { useEffect, useState } from "react";
+import { AxiosError } from "axios";
+import { Character } from "./types";
+import { getCharacters } from "@/app/lib/utils";
+import { CharacterList } from "./components/CharacterList";
+import { FilterComponent } from "./components/FIlterComponent";
+import { Pagination } from "./components/Pagination";
+import "./page.css";
 
 export default function Home() {
+  const [characters, setCharacters] = useState<Character[]>([]);
+  const [name, setName] = useState<string>("");
+  const [searchName, setSearchName] = useState<string>("");
+  const [gender, setGender] = useState<string>("");
+  const [status, setStatus] = useState<string>("");
+  const [page, setPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
+
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string>("");
+
+  useEffect(() => {
+    setPage(1);
+  }, [searchName, gender, status]);
+
+  useEffect(() => {
+    const fetchCharacters = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getCharacters(page, searchName, gender, status);
+
+        setCharacters(data.results);
+        setTotalPages(data.info.pages);
+      } catch (e) {
+        const error = e as AxiosError; 
+        
+
+        if (error.message === "There is nothing here") {
+          setCharacters([]);
+          setTotalPages(1);
+          setError("No existen resultados con esos filtros");
+        } else {
+          setError("Error al cargar los personajes");
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCharacters();
+  }, [page, searchName, gender, status]);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="Home">
+      <h1>Rick and Morty</h1>
+
+      <FilterComponent
+        name={name}
+        setName={setName}
+        searchName={searchName}
+        setSearchName={setSearchName}
+        gender={gender}
+        setGender={setGender}
+        status={status}
+        setStatus={setStatus}
+      />
+
+      {loading && <p>Cargando personajes...</p>}
+
+      {!loading && error && <p>{error}</p>}
+
+      {!loading && !error && characters.length === 0 && (
+        <p>No existen resultados</p>
+      )}
+
+      {!loading && !error && characters.length > 0 && (
+        <>
+          <CharacterList characters={characters} />
+
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            setPage={setPage}
+          />
+        </>
+      )}
+    </main>
   );
 }
