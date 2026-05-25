@@ -26,33 +26,32 @@ export default function Home() {
   }, [searchName, gender, status]);
 
   useEffect(() => {
-    const fetchCharacters = async () => {
-      try {
-        setLoading(true);
-        setError("");
+  const fetchCharacters = async () => {
+    try {
+      setLoading(true);
+      setError("");
 
-        const data = await getCharacters(page, searchName, gender, status);
+      const data = await getCharacters(page, searchName, gender, status);
 
-        setCharacters(data.results);
-        setTotalPages(data.info.pages);
-      } catch (e) {
-        const error = e as AxiosError; 
-        
+      setCharacters(data.results);
+      setTotalPages(data.info.pages);
+    } catch (e) {
+      const error = e as AxiosError;
 
-        if (error.message === "There is nothing here") {
-          setCharacters([]);
-          setTotalPages(1);
-          setError("No existen resultados con esos filtros");
-        } else {
-          setError("Error al cargar los personajes");
-        }
-      } finally {
-        setLoading(false);
+      if (error.response?.status === 404) {
+        setCharacters([]);
+        setTotalPages(1);
+        setError("No existen personajes con esos filtros");
+      } else {
+        setError("Error al cargar los personajes");
       }
-    };
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    fetchCharacters();
-  }, [page, searchName, gender, status]);
+  fetchCharacters();
+}, [page, searchName, gender, status]);
 
   return (
     <main className="Home">
@@ -91,3 +90,5 @@ export default function Home() {
     </main>
   );
 }
+
+
